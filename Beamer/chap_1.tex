@@ -1,0 +1,320 @@
+\documentclass[unicode,12pt,aspectratio=169]{beamer}
+
+\input{pre.tex}
+\input{title.tex}
+
+\title{第一章 はじめに}
+\date{}
+
+
+\begin{document}
+
+\maketitle
+
+%% 目次 (必要なければ省略)
+\begin{frame}
+\frametitle{Outline}
+\tableofcontents
+\end{frame}
+
+\section{自己紹介}
+\subsection{自己紹介}
+\begin{frame}
+	\frametitle{自己紹介}
+	\begin{itemize}
+		\item 略歴
+			\begin{itemize}
+				\item 北海道大学で合成化学系の高分子化学を専攻
+				\item 卒業後、東亞合成株式会社に入社（1986-2024）
+				\item 2024より、ソフトマターデザインラボ合同会社を設立
+			\end{itemize}
+		\item  研究・開発歴
+			\begin{itemize}
+				\item 合成をベースとした光硬化型材料の研究開発に従事。
+				\begin{itemize}
+					\item 新規材料の開発において、各種の特性評価を実施
+					\item その際に、レオロジー等の評価技術の重要性を痛感。
+				\end{itemize}
+				\item 個別の材料開発から材料評価技術の深掘りへ軸足を。
+				\item 現在は、シミュレーションやレオロジーを主として研究活動
+			\end{itemize}
+		\item その経験からのモットー
+			\begin{itemize}
+				\item 「化学をベースに、物理、数学、統計の考えを利用して尤もらしく」
+				\item 「できるだけシンプルなモデルで。」
+			\end{itemize}
+	\end{itemize}
+\end{frame}
+
+
+\subsection{モットーについて}
+\begin{frame}
+	\frametitle{モットーについて}
+        \begin{columns}[T, onlytextwidth]
+            \column{.85\linewidth}
+            \begin{alertblock}{これまでの経験を通して感じてきたこと}
+                \begin{itemize}
+                    \item 「化学をベースに、尤もらしく」
+                    \begin{itemize}
+                        \item 「新規なものを作り出す技術としての\alert{化学の有用性}」
+                        \item \textcolor{blue}{経験則を重視して、個別の理由を考えがち。}
+                        \item \textcolor{blue}{化学構造式で物質を設計しようとしがち}
+                    \end{itemize}
+                    \item 「物理、数学、統計の考えを利用して」
+                    \begin{itemize}
+                        \item 「\alert{事象を客観視し、普遍性を大事}にする考え方」
+                        \item 雑多な化学の中に\alert{シンプルな論理性を}
+                    \end{itemize}
+                    \item 「できるだけシンプルなモデルで。」
+                    \begin{itemize}
+                        \item 数学や物理で用いられる\alert{モデル化が非常に有用}
+                        \item 適切なモデル化で、尤もらしいストーリーを構築
+                    \end{itemize}
+                \end{itemize}
+            \end{alertblock}
+            \column{.15\linewidth}
+        \end{columns}
+		
+\end{frame}
+
+\subsection{考え方のコツ}
+\begin{frame}
+	\frametitle{考え方のコツ}
+		\begin{block}{感じてきたことをまとめ直すと、}
+			\begin{itemize}
+				\item 化学構造式と実際の物性の関係は非常に複雑。
+				\begin{itemize}
+					\item ややこしいものを、全部理解しようとしても無理。
+					\item かと言って、単純化しすぎても役に立たない。
+				\end{itemize}
+				\item 「なぜそうなっているんだろう？」と考えてみる。
+				\begin{itemize}
+					\item 自分の言葉で理由を考え人に説明できるように話の流れを。
+					\item 流れの各ステップはできるだけ単純に。
+				\end{itemize}
+				\item できるだけシンプルな実験を
+				\begin{itemize}
+					\item 同時に仮定を複数設定しないこと。
+					\item 実験前によく考えて計画を建てる。
+					\item 一つずつ検証していく。
+				\end{itemize}
+			\end{itemize}
+		\end{block}
+\end{frame}
+
+\section{目指すもの}
+
+\subsection{レオロジーとは}
+\begin{frame}
+	\frametitle{レオロジーとは}
+	\begin{itemize}
+		\item 我々の身の回りの材料の大半は「流れ」ます。
+			\begin{itemize}
+				\item 不動に見える岩や大地も悠久の時には流れていきます。
+				\item その流れるものを「測る学問」がレオロジーです。
+			\end{itemize}
+		\item レオロジーは「お触りの科学」とも言われています。
+			\begin{itemize}
+				\item 人間の五感（とくに触覚）は極めて優秀であり、
+				\item 手触りで物質の特徴の違いを直感的に区別できます。
+				\item しかしながら、この直感的な区別を材料や商品の開発へと\\結びつけることは困難です。
+				% \item 直感的な区別が定性的であり、定量性がないためです。
+			\end{itemize}
+		\item レオロジーの本質をきちんと理解することで、
+			\begin{itemize}
+				\item 材料の違いを明確に区別する方法がイメージでき、
+				\item 材料の設計のポイントもわかってきます。
+			\end{itemize}
+	\end{itemize}
+\end{frame}
+
+\subsection{目指すもの}
+\begin{frame}
+	\frametitle{目指すもの}
+		\begin{itemize}
+			\item 「直感的な違いをきちんとした理解」へ。
+			\begin{itemize}
+				\item 本講座では、「箇条書き」や「図解」を多用し、
+				\item ブレイクダウンしたイメージとして直感的に理解。
+			\end{itemize}
+			\item 数式を使いこなせることを目指します。
+			\begin{itemize}
+				\item 数式の羅列はやりません。
+				\item 数式が表したいことをイメージして数式とつなげる。
+			\end{itemize}
+			\item 本講座で目指すもの。
+			\begin{itemize}
+				\item レオロジーを実践的に使いこなすためのベースとなる\\基本的な事項を実感として理解し、
+				\item 材料の持つ「流動と弾性」という二面性をイメージ\\として持てるようになることを目指します。
+			\end{itemize}
+		\end{itemize}
+\end{frame}
+
+\subsection{数式に頼らないということ}
+\begin{frame}
+	\frametitle{数式に頼らないということ}
+		本講座では、できるだけ数式に頼らない説明を目指します。
+		\begin{center}
+			\large{\alert{「数式に頼らない」$\neq$「数式を使わない」}}
+		\end{center}
+		
+		\begin{alertblock}<2>{数式を使いこなしましょう}
+			\begin{itemize}
+				\item 状態をイメージするためには、数学的な感覚は有効
+					\begin{itemize}
+						\item 直感的に感じるイメージを数学とつなげて理解
+						\item そのため、数学（算数？）的な事項の復習も
+					\end{itemize}
+				\item 「天下りの数式展開」はムダ。
+					\begin{itemize}
+						\item 理解できない数式は無意味$\Rightarrow$思考停止を招くだけ。
+						\item 数式の表す内容をイメージしましょう。
+					\end{itemize}
+				\item 数式の表すものを一緒に考えていきましょう。
+			\end{itemize}
+		\end{alertblock}
+\end{frame}
+
+\section{本講座の進め方}
+\subsection{最近の風潮}
+\begin{frame}
+    \frametitle{最近の風潮}
+            \begin{block}{直ぐに結果を求めたがる}
+                \begin{itemize}
+                    \item 実事象は複雑で因果関係がわかりにくいのに、すぐに結果を求める。
+                    \begin{itemize}
+                        \item 具体的な対策、方法論を望む
+                        \item 考え方の提示では満足しない
+                    \end{itemize}
+                    \item 考え方の指針ではなく、答えを求める。
+                    \begin{itemize}
+                        \item 概念的なものをあまり重視しない。
+                        \item そのようなアプローチは、汎用性を生み出さない。
+                    \end{itemize}
+                \end{itemize}
+                    \centering
+                        \includegraphics[width=.3\textwidth]{usagi_kame.jpg}
+            \end{block}
+\end{frame}
+
+\subsection{見える化のすすめ}
+\begin{frame}
+	\frametitle{自分の中への落とし込み}
+		\begin{block}{「\alert{何のため}にやりたいのか？」を明確に}
+			\begin{itemize}
+				\item 目的がわからないと、ゴールが見えません。
+				\item よく考えて、ゴールを設定しましょう。
+			\end{itemize}
+		\end{block}
+		\pause
+		\begin{block}{「\alert{何を}やりたいのか？」を常に意識}
+			\begin{itemize}
+				\item 因果関係をはっきりとつけましょう。
+				\begin{itemize}
+					\item 因 $\Leftarrow$ 原因
+					\item 果 $\Leftarrow$ 結果
+				\end{itemize}
+				\item 図として捉えてみましょう。
+				\begin{itemize}
+					\item 複雑な実事象をできるだけ単純化して、
+					\item 一目で理解できるようにしましょう。
+				\end{itemize}
+			\end{itemize}
+		\end{block}
+\end{frame}
+
+\begin{frame}
+	\frametitle{色々なモデル化}
+		\begin{columns}[T, onlytextwidth]
+			\column{.65\linewidth}
+			\begin{exampleblock}{モデル化のすすめ}
+				\begin{itemize}
+					\item 適度な深さで尤もらしく
+						\begin{itemize}
+							\item 簡単すぎるものは例外が多い。
+							\item 複雑化しすぎても過適応
+								\begin{itemize}
+									% \item n個のデータを、n次の関数でフィット
+									\item 個々の現象にだけ適応可能
+									\item モデル化する意味がない
+								\end{itemize}
+						\end{itemize}
+					\item 欲しいもの
+						\begin{itemize}
+							\item 汎用的に使えるモデル
+							\item 尤もらしく、実験事実を説明可能
+						\end{itemize}
+				\end{itemize}
+			\end{exampleblock}
+			\column{.35\linewidth}
+				\centering
+					\includegraphics[width=\textwidth]{souzou.png}
+		\end{columns}
+\end{frame}
+
+\subsection{オススメのやり方}
+\begin{frame}
+	\frametitle{おすすめのやり方}
+	
+	\begin{center}
+		{\Huge \textbf{「急がば回れ」}}
+	\end{center}
+	
+	\pause
+	\vspace{2mm}
+		\begin{columns}[T, onlytextwidth]
+			\column{.6\linewidth}
+			\begin{alertblock}<2->{ざっくり全体像をイメージ}
+			\begin{itemize}
+				\item 慌てて結果を出そうとしない。
+				\begin{itemize}
+					\item 心を落ち着けて、
+					\item やるべきことを、
+					\item 明確にイメージする。
+				\end{itemize}
+				\item 全体像をザックリと捕まえる。
+				\item 理解は一気に容易になり、
+				\item ゴールへの道も見えてくる。
+			\end{itemize}
+			\end{alertblock}
+			\column{.3\linewidth}
+					\centering
+						\includegraphics[width=\textwidth]{goal.png}
+			\column{.1\linewidth}
+		\end{columns}
+	
+\end{frame}
+
+\begin{frame}
+	\frametitle{イメージを大事に}
+		以下のような点に気を付けて説明します。
+		% \vspace{-3mm}
+		\begin{block}{ポイント}
+			\begin{columns}[c, onlytextwidth]
+				\column{.65\linewidth}
+				\begin{itemize}	
+					\item イメージによる直感的な理解を。
+						\begin{itemize}
+							\item 全体を俯瞰した概念的な説明。
+							\item 多様な切り口からの説明。
+						\end{itemize}
+					\item 大事なことは何度か繰り返す。
+						\begin{itemize}
+							\item 一度ではわかりにくいかも。
+							\item 似たような内容を少し違う言葉で。
+						\end{itemize}
+					\item ゆっくり議論
+						\begin{itemize}
+							\item わかりにくければ遠慮なく質問を。
+							\item やりたいことを伝えてください。
+						\end{itemize}
+				\end{itemize}
+			\column{.35\linewidth}
+				% \vspace{20mm}
+					\centering
+						\includegraphics[width=\textwidth]{kangaeru.png}
+			\end{columns}
+		\end{block}
+\end{frame}
+
+\end{document}

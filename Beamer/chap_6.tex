@@ -1,0 +1,949 @@
+\documentclass[unicode,12pt,aspectratio=169]{beamer}
+
+\input{pre.tex}
+\input{title.tex}
+\title{第六章 固体と液体について}
+\date{}
+
+\begin{document}
+\maketitle
+
+%% 目次 (必要なければ省略)
+\begin{frame}
+\frametitle{Outline}
+\tableofcontents
+\end{frame}
+
+
+\section{ミクロに見た固体と液体}
+
+\subsection{物質の三態}
+
+\begin{frame}
+	\frametitle{液体と固体の違いについて}
+	\begin{itemize}
+		\item 物質の状態は、その相の違いによって大きく3つに分類されます。
+		\item これから、その由来について考えていきましょう。
+	\end{itemize}
+		\begin{center}
+			\includegraphics[width=\textwidth]{3Phase.png}
+		\end{center}
+\end{frame}
+
+\begin{frame}
+	\frametitle{マクロとミクロ}
+		\begin{itemize}
+			\item マクロな視点（手に取れるような大きさ）で考えると？
+			\begin{itemize}
+				\item 気体、液体 ⇔ 流れて周りの形状に変形
+				\item 固体 ⇔ 形を変えない（流れない）
+				\item 一言で言えば、「流れるかどうか？」\\
+				（流れるということは、後ほど。）
+			\end{itemize}
+			\item \textcolor{red}{ミクロに中身を考えると何が違うのでしょうか？}
+		\end{itemize}
+		\begin{center}
+			\includegraphics[width=.6\textwidth]{3Phase.png}
+		\end{center}
+\end{frame}
+
+
+\subsection{固体の溶融：相転移}
+\begin{frame}
+	\frametitle{固体と液体の間にある相転移}
+	\begin{block}{マクロに見れば}
+		\begin{itemize}
+			\item 固体の雰囲気温度を上昇 $\Leftrightarrow$ 融解が生じて液体
+			\item 液体の雰囲気温度を低下 $\Leftrightarrow$ 結晶化して固体
+			\item 融解、結晶時に、\textcolor{red}{比熱や体積に「飛び」}が発生。
+			% \item 内部のパッキングが緩む。
+		\end{itemize}
+	\end{block}
+	\begin{columns}[c, onlytextwidth]
+		\column{.4\linewidth}
+		\begin{center}
+			\includegraphics[width=\textwidth]{crystal_melt_2.png}
+		\end{center}
+		
+		\column{.55\linewidth}
+			\begin{block}<2>{ミクロには？}
+				\begin{itemize}
+					\item 物質の内部をミクロにみると、
+					\item 粒子描像では、
+					\item 何が生じているのだろうか？
+				\end{itemize}
+			\end{block}
+	\end{columns}
+\end{frame}
+
+\section{固体について}
+\subsection{固体のモデルとしての結晶}
+\begin{frame}
+	\frametitle{よくある固体の模式図}
+		\begin{itemize}
+			\item 固体の分類\\
+			金属、塩、鉱物（石）、セラミックス(陶器)、ガラス、木材、等々
+			\item 何らかの粒子（原子や分子）が規則的に並んだ「結晶としてモデル化」される場合が多い。
+		\end{itemize}
+		\begin{center}
+			\includegraphics[width=.7\textwidth]{crystals.png}
+
+			固体のモデルとしての結晶（金属は省略）
+		\end{center}
+\end{frame}
+
+\begin{frame}
+	\frametitle{結晶を構成する粒子では}
+	% 固体は「流れないという性質」を持っている
+		\begin{block}{固体をミクロに見ると}
+			\begin{columns}[c, onlytextwidth]
+				\column{.6\linewidth}
+				\begin{itemize}
+					\item ミクロに見れば、多数の粒子が規則的に並んでいる
+					\item それぞれの粒子の間に、強い相互作用が作用している
+					% \item 二つの粒子に単純化して書くと、下の図のように。
+					% \item モデル化して考えれば、砂山は簡単に崩れますよね。
+				\end{itemize}
+				\column{.35\linewidth}
+				\centering
+				\includegraphics[width=.5\textwidth]{crystal_2.png}
+			\end{columns}
+		\end{block}
+
+		\begin{block}<2>{2つの粒子に単純化すると}
+			\begin{columns}[c, onlytextwidth]
+				\column{.6\linewidth}
+					\begin{itemize}
+						\item 他の粒子と互いに作用を及ぼしている
+						\item 一般には引き合っている（引力）
+					\end{itemize}
+				\column{.35\linewidth}
+				\centering
+				\includegraphics[width=.9\textwidth]{ryusi_1.png}
+			\end{columns}
+		\end{block}
+\end{frame}
+
+\begin{frame}
+	\frametitle{⼆つの粒子間のポテンシャル（関係）}
+	\centering
+	\begin{minipage}{.8\textwidth}
+		\begin{columns}[c, onlytextwidth]
+		\column{.48\linewidth}
+			\begin{block}{Lennard-Jones ポテンシャル}
+			\begin{itemize}
+				\item 速く消失する\textcolor{red}{斥力}
+				\item 遠くまで働く\textcolor{blue}{引力}
+				\item \textcolor{green}{それらの和}で相互作用
+			\end{itemize}
+			\end{block}
+		\column{.48\linewidth}
+			\begin{align*}
+				U(r) = 4 \epsilon \left[ \textcolor{red}{\left(\dfrac{\sigma}{r} \right)^{12}} - \textcolor{blue}{\left(\dfrac{\sigma}{r} \right)^{6}} \right]
+			\end{align*}
+	\end{columns}
+	\end{minipage}
+	
+	\begin{minipage}{.7\textwidth}
+		\begin{columns}[onlytextwidth]
+		\column{.48\linewidth}
+			\begin{center}
+				\includegraphics[width=\textwidth]{ryusi_1.png}
+			\end{center}
+		\column{.48\linewidth}
+				\begin{center}
+					\includegraphics[width=\textwidth]{LJ_potential.png}
+				\end{center}
+	\end{columns}
+	\end{minipage}
+\end{frame}
+
+\begin{frame}
+	\frametitle{LJ ポテンシャルと力}
+	ポテンシャルを微分すると粒子間に働く力がわかります。
+	\small
+	\begin{align*}
+		\begin{cases}
+			U(r) = 4 \epsilon \left[ \left(\dfrac{\sigma}{r} \right)^{12} - \left(\dfrac{\sigma}{r} \right)^{6} \right] \\
+			F(r) = -\dv{U(r)}{r} = 4 \epsilon \left[ 12 \left(\dfrac{\sigma^{12}}{r^{13}} \right) - 6 \left(\dfrac{\sigma^6}{r^7} \right) \right]
+		\end{cases}
+	\end{align*}
+		\begin{center}
+			\includegraphics[width=.35\textwidth]{LJ_pot_Force.png}
+		\end{center}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Lennard-Jones ポテンシャルの表す意味}
+				\begin{block}{二体間の距離}
+					\begin{itemize}
+						\item 粒子間が近づきすぎると斥力が働く。
+						\item 離れすぎると、引き戻す引力が働く。
+						\item その結果、二粒子間の距離がポテンシャル井戸の底あたりに定まる
+					\end{itemize}
+				\end{block}
+				\begin{center}
+					\includegraphics[width=.5\textwidth]{LJ_pos.png}
+				\end{center}
+\end{frame}
+
+\begin{frame}
+	\frametitle{固体のミクロな描像は？}
+		\centering
+		\begin{minipage}{\textwidth}
+			\begin{columns}[T, onlytextwidth]
+				\column{.68\linewidth}
+					\begin{block}{結晶モデルにおいては}
+					\begin{itemize}
+						\item 多数の粒子が規則正しく並んでいる。
+						\item それぞれの二つの粒子の間において\\Lennard-Jonesポテンシャルが働く。
+						\item その重ね合わせとして、多体の粒子が\\\alert{安定距離の近傍で摂動}する。
+					\end{itemize}
+				\end{block}
+				\column{.28\linewidth}
+					\begin{center}
+					\includegraphics[width=\textwidth]{LJ_ryusi.png}
+				\end{center}
+			\end{columns}
+		\end{minipage}
+				
+				
+
+\end{frame}
+
+\begin{frame}
+	\frametitle{分子動力学シミュレーションでのイメージ}
+		分子動力学（Molecular Dynamics: MD）シミュレーション
+		\begin{itemize}
+			\item 粒子を物理法則にしたがって運動させる
+			\item 物理現象をシミュレートする方法
+		\end{itemize}
+		\begin{columns}[onlytextwidth]
+			\column{.7\linewidth}
+			\begin{block}{具体的な方法}
+				\begin{itemize}
+					% \item 粒子を物理法則にしたがって運動させることで、物理現象をシミュレートする方法。
+					\item 粒子の間に適切なポテンシャルを設定する。
+					\item それぞれの粒子の運動は、ニュートン力学に\\従うものとする。
+					\item \textcolor{red}{系の温度が粒子の運動の激しさを表す。}
+				\end{itemize}
+			\end{block}
+			\column{.25\linewidth}
+			\begin{center}
+				\includegraphics[width=\textwidth]{LJ_ryusi.png}
+			\end{center}
+		\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{固体のイメージ}
+				\begin{block}{固体のシミュレーション}
+					\begin{itemize}
+						\item 面心立方になるように、初期の粒子を配置した。
+						\item T=0.1 （十分に低温）に設定した。
+						\item \textcolor{red}{粒子の動きが少ない}ことが確認できる。$\Leftrightarrow$ 摂動
+					\end{itemize}
+				\end{block}
+				\begin{center}
+					\includegraphics[width=.45\textwidth]{N1_FCC.png}
+
+				\textcolor{red}{これはスナップショットだが、動画でも殆ど動いていない。}
+				\end{center}
+\end{frame}
+
+\subsection{応力の由来は？}
+% \subsection{物質の変形と応力}
+% \begin{frame}
+% 	\frametitle{物質の変形と応力}
+% 		\begin{columns}[T, onlytextwidth]
+% 			\column{.44\linewidth}
+% 				\begin{block}{物質を変形させると？}
+% 					\begin{itemize}
+% 						\item 変形を単純化すると
+% 						\begin{itemize}
+% 							\item 引張変形
+% 							\item ずり変形
+% 						\end{itemize}
+% 						\item 変形により、
+% 						\begin{itemize}
+% 							\item 物質は歪んで、
+% 							\item 内部で応力が発生
+% 						\end{itemize}
+% 					\end{itemize}
+% 				\end{block}
+% 				\begin{center}
+% 					\includegraphics[width=\textwidth]{trump_deck.png}
+% 				\end{center}
+% 			\column{.52\linewidth}
+% 				\begin{block}{固体と液体の違い}
+% 					\begin{itemize}
+% 						\item 固体では
+% 						\begin{itemize}
+% 							\item 単純な固体は一様に\\変形
+% 							\item 生じる応力が一様
+% 						\end{itemize}
+% 						\item 液体の場合
+% 						\begin{itemize}
+% 							\item 変形を止めれば\\応力も消失
+% 							\item 液体内部での変形
+% 							\begin{itemize}
+% 								\item 粒子同士の相互作用が増加
+% 								\item 粒子が移動すれば増加分が消失
+% 							\end{itemize}
+% 						\end{itemize}
+% 					\end{itemize}
+% 				\end{block}
+% 		\end{columns}
+% \end{frame}
+
+\begin{frame}
+	\frametitle{物質の変形と応力}
+		\begin{columns}[c, onlytextwidth]
+			\column{.42\linewidth}
+				\begin{block}{物質を変形させると？}
+					\begin{itemize}
+						\item 変形を単純化すると
+						\begin{itemize}
+							\item 引張変形
+							\item ずり変形
+						\end{itemize}
+						\item 変形により、
+						\begin{itemize}
+							\item 物質は歪んで、
+							\item 内部で応力が発生
+						\end{itemize}
+					\end{itemize}
+				\end{block}
+				\begin{center}
+					\includegraphics[width=\textwidth]{trump_deck.png}
+				\end{center}
+			\column{.55\linewidth}
+				\begin{block}<2>{注意点}
+					\begin{itemize}
+						\item ここでの変形は、
+						\begin{itemize}
+							\item 線形応答となる\alert{微小な変形}を\\考える。
+							\item その時の系の応答である応力は、
+							\item \alert{重ね合わせの適応できる理想的}なものとなる。
+						\end{itemize}
+						\item そのような\alert{応力の起源}を考えよう。
+					\end{itemize}
+				\end{block}
+		\end{columns}
+\end{frame}
+
+% \subsection{結晶の応力の起源}
+\begin{frame}
+	\frametitle{結晶の応力の起源}
+		\vspace{-3mm}
+		\begin{columns}[T, onlytextwidth]
+			\column{.45\linewidth}
+				\begin{block}{マクロな変形を付与}
+						\begin{itemize}
+							\item 固体内部でもミクロに変形
+							% \item マクロと相似にミクロな変形と単純化
+							\item 粒子間で安定位置から変位
+							\item あるものは近づき、\\あるものは遠ざかる
+						\end{itemize}
+				\end{block}
+				\begin{center}
+					\includegraphics[width=.4\textwidth]{LJ_ryusi.png}
+				\end{center}
+			\column{.52\linewidth}
+				\begin{block}<2->{ミクロに安定位置から変位}
+					\begin{itemize}
+						\item 局所的には二体間で、
+						\begin{itemize}
+							\item 接近すると $\Leftrightarrow$ 斥力
+							\item 離反すれば $\Leftrightarrow$ 引力
+						\end{itemize}
+						% \item ミクロな応力の積分値\\$\Rightarrow$ \alert{マクロな応力}
+					\end{itemize}
+				\end{block}
+                \centering
+                \uncover<2->{\includegraphics[width=.8\textwidth]{LJ_pos.png}}
+                \begin{alertblock}<3>{マクロな応力は}
+					\begin{itemize}
+						\item ミクロな応力の積分値として発現
+					\end{itemize}
+                \end{alertblock}
+		\end{columns}
+\end{frame}
+
+\section{ミクロに見た液体}
+
+\begin{frame}
+	\frametitle{マクロな描像とミクロにおきていること}	
+		\centering
+		\begin{minipage}{\textwidth}
+			\begin{columns}[c, onlytextwidth]
+			\column{.62\linewidth}
+				\begin{block}{コップの中の水：外力を加えない時}
+					\begin{itemize}
+						\item マクロには、
+						\begin{itemize}
+							\item 変化しない：止まって見える
+						\end{itemize}
+						\item ミクロには、
+						\begin{itemize}
+							\item 熱エネルギーで粒子がランダムに運動
+							\item 粒子の近くに隙間ができると移動
+							\item その移動により別の隙間ができ、\\他の粒子がそこに移動。
+							\item 上記の相互の入れ替えは、常に発生。
+						\end{itemize}
+					\end{itemize}
+				\end{block}
+			\column{.38\linewidth}
+					\begin{center}
+						\includegraphics[width=.5\textwidth]{cup_water.png}
+
+						\vspace{5mm}
+						\includegraphics[width=\textwidth]{liquid_model.png}
+					\end{center}
+		\end{columns}
+		\end{minipage}
+\end{frame}
+
+% \subsection{MD シミュレーションで見る相転移}
+\begin{frame}
+	\frametitle{MD シミュレーションで見る相転移}
+	\centering
+	\begin{minipage}{.8\textwidth}
+		\begin{columns}[c, onlytextwidth]
+		\column{.56\linewidth}
+		\begin{block}{ミクロに見ると}
+			\begin{itemize}
+				\item MD シミュレーション
+				\begin{itemize}
+					\item 低温から昇温
+					\item 粒子の摂動が増加
+				\end{itemize}
+				\item T=0.84 近傍で溶融
+				\begin{itemize}
+					\item 体積が増加（飛び）
+					\item 粒子間の距離が伸びる
+				\end{itemize}
+			\end{itemize}
+		\end{block}
+		\begin{alertblock}{内部で生じていること}
+			\begin{itemize}
+				\item 低温では、互いに拘束
+				\item 温度上昇に伴い運動激化
+				% \item 粒子間の釣り合いが変化
+			\end{itemize}
+		\end{alertblock}
+		\column{.38\linewidth}
+			\centering
+			\includegraphics[width=\textwidth]{V_T_Cry.png}
+			\vspace{5mm}
+			\animategraphics[loop, width=\textwidth]{10}{N1_melt/image_}{001}{102}
+
+			% \qrcode[hyperlink,height=6mm]{https://drive.google.com/file/d/1ceUaJomvBvljykBGIyLaRJXQbGJzlGUm/view?usp=drive_link}
+	\end{columns}
+	\end{minipage}
+	
+\end{frame}
+
+\subsection{液体の内部をミクロに見ると}
+% \begin{frame}
+% 	\frametitle{粒子間の状態を観る方法}
+% 	\begin{block}{動径分布関数：}
+% 		\begin{itemize}
+% 			\item ある粒子からの距離の関数として他粒子を数える。
+% 			\item 下図であれば、距離 r で青玉の4個となる。
+% 			\item すべての粒子で同じことをやる。
+% 		\end{itemize}
+% 	\end{block}
+% 	\vspace{5mm}
+% 	\centering
+% 				\includegraphics[width=.35\textwidth]{gr.jpg}
+% \end{frame}
+
+% \begin{frame}
+% 	\frametitle{結晶の動径分布関数}
+% 	\begin{block}{シミュレーションから}
+% 		\begin{itemize}
+% 			\item T = 0.1 （融点よりも低温で運動が抑制）
+% 			\item 粒子が規則的に整列している。
+% 			\item 遠距離でも並んでいるため、ピークが見える。
+% 		\end{itemize}
+% 	\end{block}
+
+% 	\vspace{5mm}
+% 	\begin{columns}[c, onlytextwidth]
+% 		\column{.48\linewidth}
+% 			\centering
+% 				\includegraphics[width=\textwidth]{N1_FCC.png}
+% 		\column{.48\linewidth}
+% 			\centering
+% 					\includegraphics[width=\textwidth]{Gr_N1_Cry_T_0_1.png}
+
+% 	\end{columns}
+% \end{frame}
+
+% \begin{frame}
+% 	\frametitle{液体の動径分布関数}
+% 	\begin{block}{シミュレーションから}
+% 		\begin{itemize}
+% 			\item T = 1.0 （融点よりも高温で運動が活発）
+% 			\item 瞬間的に見ても、粒子が不規則に配置している。
+% 			\item 最近接粒子のピークが、固体よりも少し遠距離。
+% 			\item 最近接粒子より少し離れると、ピークがなくなる。
+% 		\end{itemize}
+% 	\end{block}
+
+% 	\vspace{5mm}
+% 	\begin{columns}[c, onlytextwidth]
+% 		\column{.48\linewidth}
+% 			\centering
+% 				\includegraphics[width=\textwidth]{N1_Melt.png}
+% 		\column{.48\linewidth}
+% 			\centering
+% 					\includegraphics[width=.9\textwidth]{Gr_N1_Cry_T_1.png}
+
+% 	\end{columns}
+% \end{frame}
+
+\begin{frame}
+	\frametitle{液体内部のミクロなイメージ}	
+		\begin{columns}[c, onlytextwidth]
+			\column{.48\linewidth}
+				\begin{block}{液体のシミュレーション}
+					\begin{itemize}
+					\item 粒子を色分けすると
+					\item 各粒子がランダムに移動
+				\end{itemize}
+				\end{block}
+				\vspace{8mm}
+				\begin{center}
+					\animategraphics[loop, width=\textwidth]{10}{N1_melt_col/image_}{001}{102}
+				\end{center}
+			\column{.48\linewidth}
+				\begin{block}{模式化すると}
+					\begin{itemize}
+					\item 乱雑に並んだ粒子が
+					\item 瞬間ごとにそれぞれ運動
+					\item システムの重心は移動しない
+				\end{itemize}
+				\vspace{8mm}
+				\end{block}
+					\centering
+					\includegraphics[width=\textwidth]{liquid_model.png}
+		\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{ 一粒子に着目すると}
+		\centering
+		\begin{minipage}{.85\textwidth}
+			\begin{columns}[c, onlytextwidth]
+			\column{.4\linewidth}
+			\begin{block}{他粒子を透明化すると}
+				\begin{itemize}
+					\item 微妙に揺らぎながら
+					\item 少しづつ移動
+				\end{itemize}
+			\end{block}
+			\column{.55\linewidth}
+			\centering
+			\animategraphics[loop, width=\textwidth]{10}{N1_melt_single/image_}{001}{102}
+			
+			% \qrcode[hyperlink,height=8mm]{https://drive.google.com/file/d/1BV7KGuYJE5O-cyo0TKS9T8huN62ipN5A/view?usp=drive_link}
+		\end{columns}
+		\vspace{3mm}
+		\begin{columns}[c, onlytextwidth]
+			\column{.42\linewidth}
+				\begin{block}{拡散現象}
+					\begin{itemize}
+						\item 熱エネルギーにより
+						\item ポテンシャル場内で
+						\item 粒子が摂動して
+						\item 少しずつ位置を変化
+					\end{itemize}
+				\end{block}
+			\column{.56\linewidth}
+				\centering
+		\includegraphics[width=\textwidth]{liquid_1.png}
+		\end{columns}
+		\end{minipage}
+\end{frame}
+
+
+\begin{frame}
+	\frametitle{結局、物質の三態とは}
+		\begin{columns}[c, onlytextwidth]
+			\column{.45\linewidth}
+				\begin{block}{温度ベースで考えると、}
+					\begin{itemize}
+						\item 高温では気体：\\
+						粒子が自由に動ける
+						\item 中温では液体：\\
+						適度に移動できる
+						\item 低温では固体：\\
+						落ち着きのいい位置に留まる
+					\end{itemize}
+				\end{block}
+					
+			\column{.55\linewidth}
+				\begin{center}
+					\includegraphics[width=\textwidth]{3Phase.png}
+				\end{center}
+		\end{columns}	
+\end{frame}
+
+\begin{frame}
+	\frametitle{結局、物質の三態とは}
+		\begin{columns}[c, onlytextwidth]
+			\column{.45\linewidth}
+				\begin{block}{ミクロに2つのせめぎあい}
+					\begin{itemize}
+						\item 粒子は熱で揺らされる\\⇔移動
+						\item 居心地のいい位置に。\\⇔整列
+					\end{itemize}
+				\end{block}
+					\begin{center}
+						\includegraphics[width=\textwidth]{3Phase.png}
+					\end{center}
+			\column{.55\linewidth}
+				\begin{alertblock}<2>{その結果として}
+					\begin{itemize}
+						\item 固体：相対的に揺動小
+						\begin{itemize}
+							\item ポテンシャル井戸の底近傍で振動
+							\item その結果として整列して
+							\item 内部構造を形成。
+						\end{itemize}
+						\item 液体：熱揺動が大きい
+						\begin{itemize}
+							\item 各粒子がランダムに運動
+							\item 多くの粒子が相互作用
+							\item 構造が不定
+						\end{itemize}
+					\end{itemize}
+				\end{alertblock}
+		\end{columns}	
+\end{frame}
+
+\begin{frame}
+	\frametitle{温度と相転移}
+		これまでの考え方で、以下の液体と固体の相転移を理解できます。
+		\begin{center}
+			\includegraphics[width=.6\textwidth]{crystal_melt.png}
+		\end{center}
+\end{frame}
+
+\section{流れるということは？}
+
+\begin{frame}
+	\frametitle{固体と液体の違いは流れるかどうか}
+		\begin{itemize}
+			\item マクロな視点（手に取れるような大きさ）で考えると？
+			\begin{itemize}
+				\item 気体、液体 ⇔ 流れる、周りの形状に変形
+				\item 固体 ⇔ 流れない、形を変えない
+				\item \textcolor{red}{一言で言えば、「流れるかどうか？」}\\
+			\end{itemize}
+		\end{itemize}
+		\begin{center}
+			\includegraphics[width=.85\textwidth]{3Phase.png}
+		\end{center}
+\end{frame}
+
+\begin{frame}
+	\frametitle{流れるということをミクロに考えると}
+	\begin{columns}[c, onlytextwidth]
+		\column{.82\linewidth}
+			\begin{alertblock}{マクロな変形を与える}
+				\begin{itemize}
+					\item ミクロに見れば、粒子の相互位置が変わる。
+					\item 相互のポテンシャルのために居心地が悪い粒子が発生。
+					\item その結果として、居心地のいい位置へと粒子が再配置。
+				\end{itemize}
+		\end{alertblock}
+		\column{.18\linewidth}
+			\uncover<2->{\alert{粒子移動の\\バランスが\\変化}}
+	\end{columns}
+	
+	\centering
+	\uncover<3>{\begin{minipage}{.85\textwidth}
+		\begin{columns}[c, onlytextwidth]
+			\column{.7\linewidth}
+			\begin{block}{ミクロな流動のイメージ}
+			\begin{itemize}
+				\item 各粒子の移動の方向が一方向に優先
+				\item マクロな変形にしたがって再配置
+			\end{itemize}
+			\end{block}
+			\column{.3\linewidth}
+			\begin{center}
+				\includegraphics[width=.75\textwidth]{liquid_model_2.png}
+			\end{center}
+		\end{columns}
+	\end{minipage}}
+	
+\end{frame}
+
+% \section{ガラス状態とは}
+\subsection{固体と液体の境目は？}
+\begin{frame}
+	\frametitle{固体と液体の境目は？}
+	\begin{columns}[c, onlytextwidth]
+		\column{.55\linewidth}
+			\begin{alertblock}{速い変形では固体的に}
+				\begin{itemize}
+					\item 流動するとは、
+					\begin{itemize}
+						\item 粒子の移動が等方的ではなくなる
+						\item 一方向への移動が優先
+					\end{itemize}
+					\item<2-> 粒子が動くより早く変形すると？
+					\begin{itemize}
+						\item 速い速度で水を変形
+						\item 粒子の移動が追いつかない
+						\item<3-> 液体が固体的な挙動
+						\item<3-> たとえば、飛び込み
+					\end{itemize}
+				\end{itemize}
+			\end{alertblock}
+		\column{.45\linewidth}
+			\centering
+			\includegraphics<1-2>[width=.8\textwidth]{liquid_model_2.png}
+			\includegraphics<3->[width=\textwidth]{dive.png}
+	\end{columns}	
+
+	\vspace{1mm}
+	\centering
+	\uncover<3>{\Large{\alert{時間の因子が重要}}}
+	
+\end{frame}
+
+\begin{frame}
+	\frametitle{非常に長い時間をかけると}
+	\centering
+	\begin{minipage}{.88\textwidth}
+		\begin{columns}[c, onlytextwidth]
+		\column{.42\linewidth}
+		長時間では氷河も流れる
+		\column{.56\linewidth}
+				\centering
+					\includegraphics[width=\textwidth]{hyoga.jpg}
+	\end{columns}
+
+	\vspace{5mm}
+	\begin{columns}[c, onlytextwidth]
+		\column{.42\linewidth}
+		コールタールも流れ落ちる
+		\column{.56\linewidth}
+				\centering
+					\includegraphics[width=\textwidth]{pitchdrop.png}
+
+					% \vspace{2mm}
+					% \qrcode[hyperlink,height=8mm]{https://vimeo.com/event/4721898}
+	\end{columns}
+	\end{minipage}
+\end{frame}
+
+\section{ガラス状態}
+\begin{frame}
+	\frametitle{結晶と非晶（ガラス状態）}
+		液体からの冷却でのもう1つのパス
+
+		\vspace{3mm}
+				\centering
+				\includegraphics[width=.6\textwidth]{glass_trans.png}
+\end{frame}
+
+\begin{frame}
+	\frametitle{結晶と非晶（ガラス状態）}
+	\centering
+	\begin{minipage}{.8\textwidth}
+		\begin{columns}[c, onlytextwidth]
+		\column{.4\linewidth}
+			\begin{block}{ガラス状態とは}
+				\begin{itemize}
+					\item 液体からの冷却
+					\begin{itemize}
+						\item 無定形で固体化
+					\end{itemize}
+					\item 生じやすい物質
+					\begin{itemize}
+						\item 複雑形状の粒子
+						\item 大小粒子の混合
+						\item ガラス等
+					\end{itemize}
+				\end{itemize}
+			\end{block}
+		\column{.6\linewidth}
+				\centering
+				\includegraphics[width=\textwidth]{glass_trans.png}
+	\end{columns}
+	\end{minipage}
+	
+\end{frame}
+
+\begin{frame}
+	\frametitle{ポリマー（N=2）のガラス状態}
+		\begin{itemize}
+			\item ポリマーの多くは非晶性でガラス化
+			\item 多数の粒子がつながるため結晶化が抑制
+		\end{itemize}	
+		\centering
+		\begin{minipage}{.8\textwidth}
+			\begin{columns}[c, onlytextwidth]
+			\column{.44\linewidth}
+				\includegraphics[width=.6\textwidth]{N2_NoAng_NV_T.png}
+				% \scriptsize{体積変化のシミュレーション}
+				\begin{itemize}
+					\item N=2のポリマー
+					% \item MDシミュレーション
+					\item NPTアンサンブル
+					\item T=0.1-1.0
+				\end{itemize}
+			\column{.52\linewidth}
+				液体状態 T=1.0
+				\begin{columns}[c, onlytextwidth]
+					\column{.82\linewidth}
+						\centering
+						\animategraphics[loop, width=\textwidth]{10}{N2_t_1/image_}{001}{102}
+					\column{.14\linewidth}
+					% \qrcode[hyperlink,height=8mm]{https://drive.google.com/file/d/1V5lLeoqhoUcujVnHqEzFumDlGXC_rPe-/view?usp=drive_link}
+				\end{columns}
+
+				\vspace{3mm}
+            	ガラス状態 T=0.1
+				\begin{columns}[c, onlytextwidth]
+					\column{.82\linewidth}
+						\centering
+						\animategraphics[loop, width=\textwidth]{10}{N2_t_0_1/image_}{001}{102}
+					\column{.14\linewidth}
+					% \qrcode[hyperlink,height=8mm]{https://drive.google.com/file/d/1HBZ6eQQp0o2vft4bUGxRJUwv4vabs_7d/view?usp=drive_link}
+				\end{columns}
+		\end{columns}
+		\end{minipage}
+\end{frame}
+
+
+\subsection{高分子のガラス転移}
+\begin{frame}
+	\frametitle{高分子の力学特性の温度依存性}
+			\begin{block}{教科書に示されている一般的な温度依存性}
+				\begin{itemize}
+					\item Tg 以下で、\textcolor{red}{ガラス状態⇔硬い固体}
+					\item 転移領域を経て、\textcolor{green}{ゴム状態⇔柔らかい固体}
+					\item より高温で、\textcolor{blue}{溶融・流動⇔液体}
+				\end{itemize}
+			\end{block}
+				\vspace{3mm}
+				\begin{center}
+					\includegraphics[width=.4\textwidth]{polymer_spectrum.png}
+				\end{center}
+\end{frame}
+
+\begin{frame}
+	\frametitle{高分子のガラス転移}
+	\begin{itemize}
+		\item MD シミュレーションで高分子のガラス転移を検討
+		\item システムの体積変化を縦軸に
+	\end{itemize}
+	
+	\centering
+	\begin{minipage}{.9\textwidth}
+		\begin{columns}[c, onlytextwidth]
+		\column{.3\linewidth}
+			\centering
+				\includegraphics[width=\textwidth]{N30_wSC1_single.png}
+		\column{.3\linewidth}
+			\centering
+				\includegraphics[width=\textwidth]{polymer_image2.png}
+		\column{.4\linewidth}
+		\begin{center}
+			\centering
+			\includegraphics[width=\textwidth]{N30_SC1_WA_K10.png}
+		\end{center}
+	\end{columns}
+	\end{minipage}
+\end{frame}
+
+
+\begin{frame}
+	\frametitle{Tg 前後での運動性の変化}
+		Tg 以上で運動性が大きく変化⇔粘性項が増大
+
+		\centering
+		\begin{minipage}{\textwidth}
+		\begin{columns}[c, onlytextwidth]
+			\column{.48\linewidth}
+			\centering
+			\animategraphics[loop, width=\textwidth, autoplay]{20}{singlechain_lowTg/output_}{006}{027}
+
+			\textcolor{red}{Tg以下での凍結状態}
+			\column{.48\linewidth}
+			\centering
+			\animategraphics[loop, width=\textwidth, autoplay]{20}{singlechain_highTg/output_}{006}{080}
+
+			\textcolor{red}{Tg以上での自由な運動}
+		\end{columns}
+		\end{minipage}
+\end{frame}
+
+\begin{frame}
+	\frametitle{（おまけ）猫は液体か？}
+		\begin{itemize}
+			\item 2017 年のイグノーベル賞の物理学賞
+			\item 「猫は固体と液体両方になれるか？」
+		\end{itemize}
+		
+		\centering
+		\animategraphics[loop, width=.65\textwidth]{2}{cat/image}{001}{064}
+
+		\vspace{3mm}
+			% \qrcode[hyperlink,height=8mm]{https://drive.google.com/file/d/1IaglSdZWwZc_X989BEf_p33t0Ci8XHUe/view?usp=drive_link}
+
+		% ネットの画像へのリンク
+		% \begin{itemize}
+		% 	\item \href{https://drive.google.com/file/d/1IaglSdZWwZc_X989BEf_p33t0Ci8XHUe/view?usp=sharing}{上記論文中の猫の画像}
+		% 	% \item \href{https://www.buzzfeed.com/jp/pablovaldivia/liquid-cats-1}{「ネコは液体であると証明する14枚の写真」}
+		% 	\item \href{http://karapaia.com/archives/52205481.html}{「猫の液状化」}
+		% \end{itemize}
+\end{frame}
+
+\begin{frame}
+	\frametitle{まとめ}
+	% 液体と固体の違いを物理化学的にミクロに考えてみました。
+	\begin{boxnote}
+		\vspace{-3mm}
+		\begin{itemize}
+			\item 液体と固体の違いについて
+			\begin{itemize}
+				\item 固体のモデルとして規則構造の結晶
+				\item 温度が上がると液体へと相転移
+			\end{itemize} 
+			\item ミクロに見たとき
+			\begin{itemize}
+				\item 固体では相互作用により粒子が互いを束縛
+				\item 粒子の運動が激しくなると束縛が解ける
+			\end{itemize} 
+			\item 固体と液体の境目が曖昧
+			\begin{itemize}
+				\item ガラス状態という中間的な状態
+			\end{itemize}
+		\end{itemize}
+	\end{boxnote}
+\end{frame}
+
+% \appendix
+% \backupbegin
+
+% \section{演習問題 1}
+% \subsection{「物質の三態について」}
+% \begin{frame}
+% 	\frametitle{「物質の三態について」}
+% 	\small
+% 		\begin{itemize}
+% 			\item \textcolor<2>{black}{マクロ}な視点（手に取れるような大きさ）で考えると、\fbox{\textcolor<1>{white}{気体と液体}}は流れるが、固体は流れなくて、\fbox{\textcolor<1>{white}{形を変えない}}。
+% 			\item 固体は、何らかの粒子（原子や分子）が規則的に並んだ「\fbox{\textcolor<1>{white}{結晶}}」としてモデル化される場合が多い。
+% 		\end{itemize}
+% \end{frame}
+
+% \backupend
+\end{document}

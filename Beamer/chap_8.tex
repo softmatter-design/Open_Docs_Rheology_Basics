@@ -1,0 +1,691 @@
+\documentclass[unicode,12pt,aspectratio=169]{beamer}
+\input{pre.tex}
+\input{title.tex}
+
+\title{第八章 複雑な流動について}
+\date{}
+
+\begin{document}
+
+%%%%%
+% 1 P
+%%%%%
+\maketitle
+
+%%%%%
+% 2 P
+%%%%%
+%% 目次 (必要なければ省略)
+\begin{frame}
+\frametitle{Outline}
+\tableofcontents
+\end{frame}
+
+% \begin{frame}
+% 	\frametitle{この章でのお話}
+% 		この章では、「複雑な流動」についての議論を進めていきます。
+
+% 		以前にも述べましたように、実際の事象は非常に複雑なものとなっています。
+% 		この複雑な現象を考察するために、もっともシンプルなニュートン流体の流動を表すモデルを振り返った上で、
+% 		それとの相違という形で考えていきましょう。
+
+% 	% 具体的に列記すると、以下のような事項となります。
+% 	\begin{itemize}
+% 		\item 流れるということについて、もう少し
+% 		% \begin{itemize}
+% 		% 	\item 
+% 		% \end{itemize} 
+% 		\item 非ニュートン流体とは？
+% 		% \begin{itemize}
+% 		% 	\item 
+% 		% \end{itemize} 
+% 		\item 実事象についても少しだけ考えましょう
+% 		% \begin{itemize}
+% 		% 	\item 
+% 		% \end{itemize}
+% 	\end{itemize}
+% \end{frame}
+
+\section{「流れるということ」をもう少し}
+
+\subsection{ニュートン流体を見直しましょう}
+\begin{frame}
+    \frametitle{ニュートンの法則}
+	\centering
+	\begin{minipage}{.7\textwidth}
+		\begin{columns}[c, onlytextwidth]
+			\column{.48\linewidth}
+				\includegraphics[width=.8\textwidth]{nijyu_entou.png}
+			\column{.48\linewidth}
+				\includegraphics[width=\textwidth]{newtonian.png}
+		\end{columns}
+	\end{minipage}
+		
+		\begin{block}{ニュートンの法則}
+			\begin{columns}[c, onlytextwidth]
+				\column{.48\linewidth}
+					\begin{itemize}
+						\item ずり応力はずり速度に比例。
+						\item 比例定数の粘度は、ずり速度によらず一定。
+					\end{itemize}
+				\column{.48\linewidth}
+					\begin{align*}
+				\text{ずり応力} &= \text{粘度} \times \text{ずり速度} \notag \\
+				\tau = \eta \dot{\gamma}
+			\end{align*}
+			\end{columns}
+		\end{block}
+\end{frame}
+
+\subsection{流動を表すモデル}
+\begin{frame}
+	\frametitle{液体の流動を表すモデル}
+	\centering
+	\begin{minipage}{.85\textwidth}
+		\begin{columns}[c, onlytextwidth]
+			\column{.65\linewidth}
+				\begin{block}{水面に板を浮かべたモデル}
+				\begin{itemize}
+					\item 水深方向に n+1 層へと分割
+						\begin{itemize}
+							\item 水面の板との境目を0
+							\item 水底との境目を n 
+						\end{itemize}
+						% \item 液体の内部では、
+						% \begin{itemize}
+						% 	\item 水深に応じて流れる速度の分布
+						% 	\item 速度勾配が一定（ニュートン流体）
+						% \end{itemize}
+				\end{itemize}
+				\end{block}
+			\column{.3\linewidth}
+				\begin{center}
+					\includegraphics[width=\textwidth]{shear_3.png}
+				\end{center}
+		\end{columns}
+	\end{minipage}
+	
+    % \vspace{-2mm}
+	\begin{block}{液体を考えるときに重要な事項}
+		\begin{itemize}
+			\item \textcolor{red}{固体と接している液体はその相対的な移動速度が同じ}
+			\begin{itemize}
+				\item 移動する板と接している\alert{層 0 は板と同じ速度 $v$ で流れ、}
+				\item \textcolor{red}{地面に接している層 $n$ は流れない。}
+			\end{itemize}
+		\end{itemize}
+	\end{block}
+\end{frame}
+
+
+
+\begin{frame}
+	\frametitle{ニュートン流体の場合}
+	\begin{center}
+	\begin{minipage}{\textwidth}
+		\begin{columns}[c, onlytextwidth]
+			\column{.65\linewidth}
+				\begin{block}{液体の内部では}
+					\begin{itemize}
+						\item 水深に応じて流れる速度の分布
+						\item 速度勾配が一定（ニュートン流体）
+						\item 各層ごとのせん断速度に比例した応力
+					\end{itemize}
+				\end{block}
+			\column{.3\linewidth}
+					\centering
+						\includegraphics[width=\textwidth]{shear_4.png}
+				
+		\end{columns}
+	\end{minipage}
+	\end{center}
+	\begin{block}{注意すべきポイント}
+		\begin{itemize}
+		\item せん断速度が決まらないと粘度が不明確。
+		\item 液の厚さ（深さ）が変わるとだめ。
+	\end{itemize}
+	\end{block}
+\end{frame}
+
+\begin{frame}
+	\frametitle{粘度測定の基準}
+    \begin{block}{JIS Z 8803「液体の粘度ー測定方法」}
+        \begin{itemize}
+		\item 以下の6種類に分類
+		\begin{enumerate}
+			\item 毛細管粘度計：高分子の教科書でよく見るキャピラリー型
+			\item 落球粘度計：現場での測定に用いられることも多い
+			\item \textcolor{red}{共軸二重円筒型回転粘度計：適正なせん断速度が印加しやすく、\\正確な測定可能}
+			\item \textcolor{blue}{単一円筒型回転粘度計：単純でもっともポピュラーに使用されている}
+			\item \textcolor{magenta}{円錐平板型回転粘度計：レオメーターと同じ仕組みで広く利用}
+			\item 振動式粘度計：デジタルタイプとして、近年、利用が進む
+		\end{enumerate}
+	\end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}
+	\frametitle{単一円筒型回転粘度計}
+	\begin{block}{ブルックフィールド型粘度計（B型粘度計）}
+		\begin{itemize}
+			\item 擬似的に、二重円筒内に試料を充填。
+			\item 同期モーターにより、目盛板を一定速度で回転。
+			\item ゼンマイばねにより、応力を測定。
+		\end{itemize}
+	\end{block}
+    \begin{center}
+    \begin{minipage}{.6\textwidth}
+        \begin{columns}[c, onlytextwidth]
+		\column{.48\linewidth}
+		\centering
+		\includegraphics[width=\textwidth]{nendo.png}
+		\column{.48\linewidth}
+		\centering
+		\includegraphics[width=.8\textwidth]{nijyu_entou.png}
+
+		% 二重円筒のイメージ
+	\end{columns}
+    \end{minipage}
+    \end{center}
+	
+\end{frame}
+
+\begin{frame}
+	\frametitle{粘度測定での注意事項}
+		\begin{block}{B 型粘度計での粘度測定の注意点}
+			\begin{itemize}
+				\item 擬似的な二重円筒⇔せん断速度が一様とは限らない
+				\begin{itemize}
+					\item 同一の測定条件での比較には使用可能
+				\end{itemize}
+				\item 温度を制御しないで室温で測定する場合が多い
+				\begin{itemize}
+					\item 流体の流れやすさの指標である粘度は温度に依存
+					\item 非ニュートン流動のひずみ速度依存性も温度依存
+					\item 雰囲気温度としての室温での測定は再現性に欠ける
+				\end{itemize}
+				\item 回転が定常状態にならないと、ひずみ速度が一定にならない
+				\begin{itemize}
+					\item 内部構造の形成、崩壊があると、定常状態までに長時間
+					\item 古い装置はアナログ表示なので、定常の見極めが大事
+				\end{itemize}
+			\end{itemize}
+		\end{block}
+\end{frame}
+
+\begin{frame}
+	\frametitle{円錐平板型回転粘度計}
+	\begin{block}{E 型粘度計と呼ばれる}
+		\begin{itemize}
+			\item プレートを用いて、サンプルにせん断変形
+			\item 精度が高く、再現性も良い
+			\item 温度制御が容易
+		\end{itemize}
+	\end{block}
+	\vspace{3mm}
+	\centering
+		\includegraphics[width=.5\textwidth]{plates.png}
+\end{frame}
+
+\subsection{粒子の影響}
+\begin{frame}
+    \frametitle{少しだけ大粒子が入った場合}
+		\begin{itemize}
+			\item ニュートン流体に球状粒子が入った場合。
+				\begin{itemize}
+					\item アインシュタインが理論的に導出
+					\item 剛直な球を希薄に懸濁した溶液
+				\end{itemize}
+			\item 仮定条件
+				\begin{itemize}
+					\item 球の半径は、液体粒子より遥かに大きい。
+					\item 球状粒子間の相互作用はない。
+					\item 液体粒子は球状粒子に固着している。
+				\end{itemize}
+			\item 下式を使って、砂糖分子の大きさと分子数を概算
+			% \begin{itemize}
+			% 	\item 砂糖水の\alert{濃度と粘度との関係}から求めた。
+			% \end{itemize}
+		\end{itemize}
+		
+		\begin{block}{アインシュタインの粘度式}
+			\vspace{-6mm}
+			\begin{align*}
+				&\eta = \eta_0(1+2.5\phi) \\
+				&\text{\small $\eta_0$は液体の粘度、$\phi$ は球状粒子の体積分率}
+			\end{align*}
+		\end{block}
+\end{frame}
+
+\begin{frame}
+	\frametitle{アインシュタインの粘度式}
+		\begin{center}
+			\includegraphics[width=.6\textwidth]{Einstein.png}
+		\end{center}
+		
+		\begin{enumerate}
+			\item すべての水分子の水平変位は、その相対位置を保ちながら起こる。
+			\item 水分子の回転は、その相対位置を保ちながら起こる。
+			\item 水の膨張・収縮は三次元で起こる。
+		\end{enumerate}
+\end{frame}
+
+\section{非ニュートン流体}
+
+\subsection{身近な液体とその分類}
+\begin{frame}
+	\frametitle{身近な液体}
+		
+			\begin{columns}[c, onlytextwidth]
+				\column{.48\linewidth}
+				\begin{block}{身の回りにある各種の液体の比較}
+					\begin{itemize}
+						\item 一般的には図のように、流れやすさを一覧に表す。
+						\item 一応は、粘度の順番で並べて比較している。
+						\item それで十分なのだろうか？
+						\item<2> \alert{実は、測り方によっては順位は前後する場合も多い。}
+					\end{itemize}
+				\end{block} 
+				\column{.48\linewidth}
+					\centering
+						\includegraphics[width=\textwidth]{viscosity.jpg}
+                    
+                        % \qrcode[hyperlink,height=8mm]{https://www.iwakipumps.jp/blog/naruhodo/08/}  
+			\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{各種の応答特性の分類}
+		\begin{block}{ビンガム氏が作成した分類図}
+			\begin{itemize}
+				\item 図の左側が弾性応答で、右側が流動特性
+				\item 単純に二分されるわけでもなく粘性と弾性を併せ持つ場合
+			\end{itemize}
+				\begin{center}
+					\includegraphics[width=.65\textwidth]{reoroji.jpeg}
+
+					Nature 1942 v149-3790, p702
+                    % \qrcode[hyperlink,height=8mm]{http://rheology.jp/nagoya/2017/10/レオロジー的な物質の分類/}
+				\end{center}
+		\end{block}
+\end{frame}
+
+\subsection{非ニュートン流体とは}
+\begin{frame}
+	\frametitle{非ニュートン流体とは}
+		\begin{block}{非ニュートン流体とは？}
+			\begin{itemize}
+				\item ニュートン流動と異なる流動特性を示すもの
+				\begin{itemize}
+					\item ずり応力が線形ではない
+					\item 変形状態（ずり速度や加える力が変化）に依存して、\\粘度が変化する。
+				\end{itemize}
+				\item その原因は多数あるが、基本的に内部に構造を有する物質で生じる。
+			\end{itemize}
+		\end{block}
+
+		\centering
+		\begin{minipage}{.8\textwidth}
+			\begin{columns}[c, onlytextwidth]
+			\column{.48\linewidth}
+				\includegraphics[width=\textwidth]{non_newtonian.png}
+			\column{.48\linewidth}
+				\includegraphics[width=\textwidth]{non_newtonian_2.png}				
+		\end{columns}
+		\end{minipage}
+		
+\end{frame}
+
+\subsection{非ニュートン性の発現}
+
+\begin{frame}
+	\frametitle{非ニュートン性の発現は？}
+		\begin{block}{非ニュートン性発現の直感的理解}
+			\begin{itemize}
+				\item 物質の内部構造に由来して応力（粘度）が増加、減少
+				\begin{itemize}
+					\item \alert{物質の内部構造に由来する特徴的な時間}が存在
+					\item 内部構造が崩壊、再構築するために必要な時間
+				\end{itemize}
+				\item \alert{外部からの変形に関わる時間との比}が大事
+				\begin{itemize}
+					\item 内部構造の特徴的な時間よりも短時間（速い速度）で変形
+					\begin{itemize}
+						\item 内部構造が変化するため\alert{巨視的な粘度が変化}
+						\item \alert{非ニュートン性が発現}
+					\end{itemize}
+					\item 内部の特徴時間よりゆっくり変形
+					\begin{itemize}
+						\item その範囲では、粘度は変形速度に依存しない。
+						\item ニュートニアンとして応答。
+					\end{itemize}
+				\end{itemize}
+			\end{itemize}
+		\end{block}
+\end{frame}
+
+\begin{frame}
+	\frametitle{様々なずり速度}
+		さまざまな工程における大体のずり速度の範囲を簡単にまとめた。
+			\begin{center}
+				\begin{tabular}{c|c} \hline
+					工程 & ずり速度 \\ \hline \hline
+					粒子の沈降	& $10^{-6} \sim 10^{-3}$ \\ \hline
+					表面張力によるレベリング	& $10^{-2} \sim 10^{-1}$ \\ \hline
+					重力による液垂れ	& $10^{-1} \sim 10^{1}$ \\ \hline \hline
+					押し出し	& $10^{0} \sim 10^{3}$ \\ \hline
+					ボトルからの流れ出し	& $10^{1} \sim 10^{2}$ \\ \hline
+					噛む、飲む	& $10^{1} \sim 10^{2}$ \\ \hline
+					混合攪拌	& $10^{1} \sim 10^{3}$ \\ \hline
+					塗工	& $10^{0} \sim 10^{4}$ \\ \hline
+				\end{tabular}
+			\end{center}
+\end{frame}
+
+\section{実事象についても少しだけ}
+\subsection{簡単な分類}
+\begin{frame}
+	\frametitle{シアシニングとシアシックニング}
+		\begin{columns}[c, onlytextwidth]
+			\column{.35\linewidth}
+				\begin{center}
+					\includegraphics[width=\textwidth]{non_newtonian_3.png}
+
+					\vspace{15mm}
+					\includegraphics[width=\textwidth]{non_newtonian.png}
+				\end{center}
+			\column{.62\linewidth}
+				\begin{itemize}
+					\item 大まかに分類すると
+					\begin{itemize}
+						\item シア・シニング
+						\begin{itemize}
+							% \item チクソトロピック流体
+							\item ずり速度増加で粘度低下
+						\end{itemize}
+						\item シア・シックニング
+						\begin{itemize}
+							% \item ダイラタント流体
+							\item ずり速度増加により粘度上昇
+						\end{itemize}
+                        \item ビンガム流体
+                        \begin{itemize}
+                            \item 降伏値が存在
+                        \end{itemize}
+					\end{itemize}
+					\item （参考）ニュートン流体
+						\begin{itemize}
+							\item 粘度がずり速度に依存しない
+							\item ずり速度が上がれば、応力は増加することに注意
+						\end{itemize}
+				\end{itemize}
+			\end{columns}
+\end{frame}
+
+
+\subsection{シアシニングについて}
+\begin{frame}
+	\frametitle{シアシニングについて}
+	\centering
+	\begin{minipage}{\textwidth}
+		\begin{columns}[c, onlytextwidth]
+            \column{.6\linewidth}
+                \only<1>{
+                    \begin{itemize}
+                        \item シアシニングを示す物質
+                        \begin{itemize}
+                            \item 手で触ったときにヌルヌル
+                            \item 局所的に低粘度化して滑る
+                        \end{itemize}
+                        \item シアシニングの効果
+                        \begin{itemize}
+                            \item はちみつとマヨネーズの比較
+                            \item はちみつは塗りにくい
+                        \end{itemize}
+                    \end{itemize}
+                }
+                \only<2>{
+                    \begin{itemize}
+                    \item 静置状態で内部構造形成
+                    \begin{itemize}
+                        \item 微小ひずみを与えると高粘度
+                    \end{itemize}
+                    \item 高ずり速度が付与
+                    \begin{itemize}
+                        \item 内部構造が崩壊して粘度が低下
+                    \end{itemize}
+                    \item ずり速度の低下
+                    \begin{itemize}
+                        \item 内部構造の再形成により粘度上昇
+                    \end{itemize}
+                \end{itemize}}
+            \column{.4\linewidth}
+                \centering
+                    \includegraphics[width=\textwidth]{non_newtonian_3.png}
+        \end{columns}
+
+		\vspace{2mm}
+		    \only<2>{\centering
+                \includegraphics[width=.35\textwidth]{thixotropy.png}}
+	\end{minipage}
+\end{frame}
+
+\begin{frame}
+	\frametitle{塗料等への応用}
+    \begin{itemize}
+		\item この特性はチクソトロピック挙動とも呼ばれる。
+		\item この特性を上手に設計することで塗膜の液垂れを防止
+		\begin{itemize}
+			\item 塗工時の高いずり速度では低粘度で伸びの良い状態
+			\item 塗工後の静置で素早く粘度が上昇し、液だれを抑制
+		\end{itemize}
+		\item<2> \alert{内部構造の特徴時間を調整することがポイント}
+	\end{itemize}
+
+    \vspace{2mm}
+		    \centering
+                \includegraphics[width=.45\textwidth]{thixotropy.png}
+\end{frame}
+
+\begin{frame}
+	\frametitle{ビンガム流体}
+		\centering
+		\begin{minipage}{.75\textwidth}
+			\begin{columns}[c, onlytextwidth]
+            \column{.48\linewidth}
+                    \centering
+                        \includegraphics[width=\textwidth]{non_newtonian.png}
+            \column{.48\linewidth}
+                    \centering
+                        \includegraphics[width=\textwidth]{non_newtonian_2.png}
+        \end{columns}
+
+			\vspace{3mm}
+			\begin{itemize}
+				\item 降伏値を有する流体
+				\begin{itemize}
+					\item 一定の力（降伏値）までは固体だが、超えると流動
+				\end{itemize}
+				\item チクソトロピック流体とほぼ類似の挙動
+				\begin{itemize}
+					\item 内部構造が崩壊すると、相互作用が一気に小さく
+					\item 線形応答の場合も多い
+				\end{itemize}
+				\item 実例：バター、歯磨き粉等
+			\end{itemize}
+		\end{minipage}
+\end{frame}
+
+\subsection{シアシックニングについて}
+\begin{frame}
+    \frametitle{シアシックニングについて}
+	\centering
+	\begin{minipage}{.8\textwidth}
+		\begin{columns}[c, onlytextwidth]
+        \column{.6\linewidth}
+            \begin{itemize}
+                \item ずり速度が小さい領域で
+                \begin{itemize}
+                    \item 粘度は一定
+                \end{itemize}
+                \item ずり速度の増加で
+                \begin{itemize}
+                    \item 粘度が上昇
+                \end{itemize}
+            \end{itemize}
+        \column{.4\linewidth}
+            \centering
+                \includegraphics[width=\textwidth]{non_newtonian_3.png}
+    \end{columns}
+	\end{minipage}
+    
+
+    \vspace{3mm}
+    一般には、ダイラタント流体がよく知られている
+    \vspace{3mm}
+	\centering
+	\begin{minipage}{.75\textwidth}
+		\begin{columns}[c, onlytextwidth]
+        \column{.32\linewidth}
+                \centering
+                    \includegraphics[width=\textwidth]{dilatant2.jpg}
+            
+        \column{.32\linewidth}
+                \centering
+                    \includegraphics[width=\textwidth]{dilatant.png}
+        \column{.32\linewidth}
+        \centering
+            \includegraphics[width=\textwidth]{chirihama.jpg}
+    \end{columns}
+	\end{minipage}
+    
+\end{frame}
+
+\begin{frame}
+	\frametitle{ダイラタンシーについて}
+		\begin{center}
+			\includegraphics[width=.5\textwidth]{dilatancy.png}
+		\end{center}
+
+		\begin{itemize}
+			% \item おなじ大きさの球形粒子の水を吸った状態を考える。
+			\item 最密充填では空隙率は26\%で、これ以上の水があれば流動。
+			\item 急激な外力により単純立方格子になると空隙率は48\%になるため、\\水は全部内部へ吸いこまれる。
+			\item こすり合う粒子ができて体積が幾分膨張、もろい固体となる。
+		\end{itemize}
+\end{frame}
+
+\begin{frame}
+	\frametitle{実事象でのダイラタンシー}
+
+	\begin{columns}[T, onlytextwidth]
+		\column{.32\linewidth}
+            \begin{itemize}
+                \item 流体を比較
+            \end{itemize}
+			
+            \centering
+            \includegraphics[width=.8\textwidth]{dilatant_youtube.jpg}
+
+            \href{https://youtu.be/cnhgilMWdv0}{サイトへのリンク}
+			\vspace{3mm}
+            % \qrcode[hyperlink,height=8mm]{https://youtu.be/cnhgilMWdv0}
+
+            \begin{itemize}
+                \item ダイラタント流体とニュートン流体を比較
+            \end{itemize}
+		\column{.32\linewidth}
+			\begin{itemize}
+                \item 工業的利用の検討
+            \end{itemize}
+				\centering
+				\includegraphics[width=.8\textwidth]{liquid_armour.jpg}
+
+                \href{https://youtu.be/L5Ts9lYZIDk}{サイトへのリンク}
+                \vspace{3mm}
+                % \qrcode[hyperlink,height=8mm]{https://youtu.be/L5Ts9lYZIDk}
+
+				\begin{itemize}
+					\item 防弾チョッキ応用
+					% \item ケブラー含浸
+					\item 実用化はまだ
+				\end{itemize}
+        \column{.32\linewidth}
+            \begin{itemize}
+                \item スイーツでの実験
+            \end{itemize}
+            \centering
+            \includegraphics[width=.8\textwidth]{sweets.jpg}
+
+            \href{https://www.youtube.com/watch?v=wKZDOLWjd7Y}{サイトへのリンク}
+            \vspace{3mm}
+            % \qrcode[hyperlink,height=8mm]{https://www.youtube.com/watch?v=wKZDOLWjd7Y}
+
+            \begin{itemize}
+                \item ナショジオの動画
+                \item 各種スイーツを比較
+            \end{itemize}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{まとめ}
+        \begin{boxnote}
+            \vspace{-3mm}
+            \begin{itemize}
+                \item 流れるという現象についての振り返り
+                    \begin{itemize}
+                        \item ニュートン流体の理解
+                        \item 粘度測定の各手法を比較
+                    \end{itemize} 
+                \item 非ニュートン流体について
+                    \begin{itemize}
+                        \item 非ニュートン流体とは？
+                        \item シアシニングとシアシックニング
+                        \item ビンガム流体
+                    \end{itemize} 
+            \end{itemize}
+        \end{boxnote}
+\end{frame}
+
+% \begin{frame}
+% 	\frametitle{おまけ}
+% 		\begin{columns}[T, onlytextwidth]
+% 			\column{.48\linewidth}
+% 				\begin{center}
+% 					\includegraphics[width=\textwidth]{sweets.jpg}
+
+% 					\href{}{スイーツとダイラタンシー}
+% 				\end{center}
+% 			\column{.48\linewidth}
+% 				\begin{center}
+% 					\includegraphics[width=\textwidth]{baloon.jpg}
+
+% 					\href{https://www.youtube.com/watch?v=kRLJti62CGE}{水によるエネルギー散逸}
+% 				\end{center}
+% 		\end{columns}
+	
+
+	
+% \end{frame}
+
+
+% \appendix
+% \backupbegin
+
+% % \section{演習問題 1}
+% % \subsection{「物質の三態について」}
+% % \begin{frame}
+% % 	\frametitle{「物質の三態について」}
+% % 	\scriptsize
+% % 	以下の穴を埋めてください。
+% % 		\begin{itemize}
+% % 			\item 関数の役割を考えてみると、\fbox{\textcolor{red}{入力}}を変換装置に入れた結果として\fbox{\textcolor{red}{出力}}が現れるわけですから、入力と出力との間の\fbox{\textcolor{red}{関係}}を表していると考えることもできます。
+% % 			\item また、関数というのは、\fbox{\textcolor{red}{数の集合}}に値を取る\fbox{\textcolor{red}{写像}}の一種と考えることもできます。
+% % 			\item グラフとは、\fbox{\textcolor{red}{入力}}と\fbox{\textcolor{red}{出力}}との関係を\fbox{\textcolor{red}{平面図}}に示したものであり、視覚的にその関係を理解しやすくしたものと考えることができます。
+% % 			\item このグラフに表した関数の\fbox{\textcolor{red}{形}}を見ることで、入力と出力との\fbox{\textcolor{red}{関係}}を直感的に理解することができます。
+% % 		\end{itemize}
+% % \end{frame}
+
+% \backupend
+\end{document}
